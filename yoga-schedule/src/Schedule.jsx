@@ -90,7 +90,10 @@ const initialSchedule = [
   },
 ];
 
-// Week date auto-update
+// ==================================================
+// XỬ LÝ NGÀY THÁNG
+// ==================================================
+
 function parseDDMMYYYY(input) {
   const m = input.trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
 
@@ -126,60 +129,93 @@ function formatDayDate(dateObj) {
 }
 
 function getMondayIndex(dateObj) {
-  const js = dateObj.getDay();
-  return (js + 6) % 7;
+  return (dateObj.getDay() + 6) % 7;
 }
 
-// Tách tên lớp và phần thông tin trong ngoặc
-function renderClassName(name, goldTextStyle) {
+// ==================================================
+// HIỂN THỊ TÊN LỚP
+// Không cắt chữ, không ngắt giữa một từ
+// ==================================================
+
+function renderClassName(name, goldTextStyle, isSecondRow = false) {
   if (!name || typeof name !== "string") {
     return <span style={goldTextStyle}> </span>;
   }
 
   const match = name.match(/^(.*?)(\s*\(.*\))/);
 
-  if (!match) {
-    return (
-      <span
-        className="block text-[13px] font-extrabold leading-snug tracking-wide break-words line-clamp-3"
-        style={goldTextStyle}
-      >
-        {name}
-      </span>
-    );
-  }
+  const mainName = match ? match[1].trim() : name.trim();
+
+  const details = match
+    ? match[2].match(/\([^()]*\)/g) || [match[2]]
+    : [];
+
+  const nameFontSize =
+    mainName.toUpperCase() === "ASHTANGA"
+      ? "12px"
+      : isSecondRow
+      ? "12.5px"
+      : "13px";
 
   return (
     <>
       <span
-        className="block text-[13px] font-extrabold leading-snug tracking-wide break-words line-clamp-2"
-        style={goldTextStyle}
+        className="block font-extrabold text-center"
+        style={{
+          ...goldTextStyle,
+          fontSize: nameFontSize,
+          lineHeight: "1.25",
+          letterSpacing: "0",
+          wordBreak: "normal",
+          overflowWrap: "normal",
+          whiteSpace:
+            mainName.toUpperCase() === "ASHTANGA"
+              ? "nowrap"
+              : "normal",
+        }}
       >
-        {match[1]}
+        {mainName}
       </span>
 
-      <span className="block mt-0.5 text-[10px] font-semibold leading-tight break-words">
-        {(match[2].match(/\([^()]*\)/g) || [match[2]]).map(
-          (detail, i) => (
+      {details.length > 0 && (
+        <span
+          className="block mt-1 font-semibold text-center"
+          style={{
+            fontSize: "10px",
+            lineHeight: "1.25",
+            letterSpacing: "0",
+          }}
+        >
+          {details.map((detail, i) => (
             <span
               key={i}
               className="block"
-              style={goldTextStyle}
+              style={{
+                ...goldTextStyle,
+                wordBreak: "normal",
+                overflowWrap: "normal",
+              }}
             >
               {detail}
             </span>
-          )
-        )}
-      </span>
+          ))}
+        </span>
+      )}
     </>
   );
 }
+
+// ==================================================
+// COMPONENT CHÍNH
+// ==================================================
 
 export default function YogaSchedule() {
   const [data, setData] = useState(initialSchedule);
   const [isEditing, setIsEditing] = useState(false);
   const [weekInput, setWeekInput] = useState("");
   const [weekError, setWeekError] = useState("");
+
+  const contentRef = useRef(null);
 
   useEffect(() => {
     const link = document.createElement("link");
@@ -193,8 +229,6 @@ export default function YogaSchedule() {
     return () => document.head.removeChild(link);
   }, []);
 
-  const contentRef = useRef(null);
-
   const goldTextStyle = {
     backgroundImage:
       "linear-gradient(180deg,#d4a017,#f5d76e,#fdf3c4)",
@@ -207,6 +241,10 @@ export default function YogaSchedule() {
     textShadow:
       "0 0 1px rgba(0,0,0,0.6), 0 0 3px rgba(255,215,0,0.55)",
   };
+
+  // ================================================
+  // CHỈNH SỬA LỊCH
+  // ================================================
 
   const handleClassChange = (
     dayIndex,
@@ -222,8 +260,13 @@ export default function YogaSchedule() {
 
       const item = copy[dayIndex].classes[classIndex];
 
+      const currentItem =
+        item === "OFF"
+          ? { time: "", name: "OFF", instructor: "" }
+          : item;
+
       copy[dayIndex].classes[classIndex] = {
-        ...item,
+        ...currentItem,
         [field]: value,
       };
 
@@ -284,12 +327,20 @@ export default function YogaSchedule() {
     );
   };
 
+  // ================================================
+  // TẢI ẢNH PNG
+  // ================================================
+
   const handleDownload = async () => {
     const node = contentRef.current;
 
     if (!node) return;
 
     const { toPng } = await import("html-to-image");
+
+    if (document.fonts?.ready) {
+      await document.fonts.ready;
+    }
 
     const dataUrl = await toPng(node, {
       pixelRatio: 2,
@@ -298,23 +349,27 @@ export default function YogaSchedule() {
 
     const link = document.createElement("a");
 
-    link.download = "yoga_schedule_905x1280.png";
+    link.download = "yoga_schedule_905x1380.png";
     link.href = dataUrl;
     link.click();
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center p-8">
+    <div className="min-h-screen min-w-[969px] bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center p-8">
 
-      {/* Các nút điều khiển */}
+      {/* CÁC NÚT ĐIỀU KHIỂN */}
+
       <div className="fixed top-4 right-4 z-50 flex gap-2 items-center">
 
         <div className="flex flex-col items-end">
+
           <div className="flex gap-2 items-center">
 
             <input
               value={weekInput}
-              onChange={(e) => setWeekInput(e.target.value)}
+              onChange={(e) =>
+                setWeekInput(e.target.value)
+              }
               onKeyDown={(e) => {
                 if (e.key === "Enter") {
                   updateWeekFromAnyDate(weekInput);
@@ -335,11 +390,12 @@ export default function YogaSchedule() {
 
           </div>
 
-          {weekError ? (
+          {weekError && (
             <div className="mt-1 text-[11px] text-red-600 bg-white/80 px-2 py-1 rounded">
               {weekError}
             </div>
-          ) : null}
+          )}
+
         </div>
 
         <button
@@ -357,18 +413,21 @@ export default function YogaSchedule() {
         >
           Download PNG
         </button>
+
       </div>
 
-      {/* Poster 905 x 1280 */}
+      {/* POSTER 905 x 1380 */}
+
       <div
         ref={contentRef}
-        className="w-[905px] h-[1280px] bg-white shadow-2xl rounded-2xl overflow-hidden grid grid-rows-[auto,1fr,auto]"
+        className="w-[905px] h-[1380px] shrink-0 bg-white shadow-2xl rounded-2xl overflow-hidden grid grid-rows-[auto,minmax(0,1fr),auto]"
         style={{
           fontFamily: "'Inter', ui-sans-serif, system-ui",
         }}
       >
 
-        {/* Header */}
+        {/* HEADER */}
+
         <div className="relative h-[260px] overflow-hidden rounded-t-2xl">
 
           <img
@@ -384,9 +443,11 @@ export default function YogaSchedule() {
             <div className="flex flex-col">
 
               <div className="w-16 h-16 bg-white/40 rounded-full grid place-items-center backdrop-blur-sm mb-3">
+
                 <div className="text-black text-2xl">
                   🧘
                 </div>
+
               </div>
 
               <h1 className="text-black text-[56px] leading-tight font-light tracking-tight">
@@ -408,11 +469,13 @@ export default function YogaSchedule() {
             />
 
           </div>
+
         </div>
 
-        {/* Body */}
+        {/* BODY */}
+
         <div
-          className="px-6 py-8"
+          className="px-6 py-6 min-h-0"
           style={{
             backgroundImage: `url(${bodyBg})`,
             backgroundSize: "cover",
@@ -420,16 +483,17 @@ export default function YogaSchedule() {
           }}
         >
 
-          <div className="grid grid-cols-7 gap-2 h-full">
+          <div className="grid grid-cols-7 gap-2 h-full min-h-0">
 
             {data.map((day, idx) => (
 
               <div
                 key={idx}
-                className="grid grid-rows-[auto,1fr] min-w-0"
+                className="grid grid-rows-[auto,minmax(0,1fr)] min-w-0 min-h-0"
               >
 
-                {/* Day Header */}
+                {/* TIÊU ĐỀ NGÀY */}
+
                 <div
                   className="bg-gradient-to-br from-gray-400 to-gray-300 rounded-t-xl px-2 py-2 text-center"
                   style={{
@@ -439,6 +503,7 @@ export default function YogaSchedule() {
                 >
 
                   {isEditing ? (
+
                     <div className="flex flex-col gap-1">
 
                       <input
@@ -466,7 +531,9 @@ export default function YogaSchedule() {
                       />
 
                     </div>
+
                   ) : (
+
                     <>
 
                       <div className="text-gray-700 text-sm font-extrabold tracking-[0.08em]">
@@ -478,14 +545,16 @@ export default function YogaSchedule() {
                       </div>
 
                     </>
+
                   )}
 
                 </div>
 
-                {/* Classes */}
-                <div className="bg-[#D3B683] rounded-b-xl p-2 border border-[#c9a463] border-t-0 h-full box-border overflow-hidden min-w-0">
+                {/* DANH SÁCH LỚP HỌC */}
 
-                  <ul className="flex flex-col h-full gap-2 list-none m-0 p-0">
+                <div className="bg-[#D3B683] rounded-b-xl p-2 border border-[#c9a463] border-t-0 h-full box-border min-w-0 min-h-0">
+
+                  <ul className="flex flex-col h-full gap-1.5 list-none m-0 p-0">
 
                     {day.classes.map(
                       (classItem, classIdx) => {
@@ -497,24 +566,25 @@ export default function YogaSchedule() {
                             classItem?.name === "OFF"
                           );
 
+                        const isSecondRow =
+                          classIdx === 1;
+
                         return (
+
                           <li
                             key={classIdx}
-                            className="flex-1 min-h-0 min-w-0 flex items-stretch"
-
-                            // Tăng chiều cao hàng thứ 2
-                            // từ thứ Hai đến thứ Bảy.
-                            // Chủ nhật giữ nguyên.
-                            style={
-                              classIdx === 1 && idx !== 6
-                                ? { flex: "1.5 1 0%" }
-                                : undefined
-                            }
+                            className="min-h-0 min-w-0 flex items-stretch"
+                            style={{
+                              flex:
+                                isSecondRow && idx !== 6
+                                  ? "1.7 1 0%"
+                                  : "1 1 0%",
+                            }}
                           >
 
                             {isEditing ? (
 
-                              <div className="flex-1 min-h-0 flex flex-col items-center justify-center bg-[#3b2b1e] rounded-lg p-2 shadow-md border border-[#f5d76e]/70 text-center overflow-hidden">
+                              <div className="flex-1 min-h-0 min-w-0 flex flex-col items-center justify-center bg-[#3b2b1e] rounded-lg px-1.5 py-1.5 shadow-md border border-[#f5d76e]/70 text-center">
 
                                 <input
                                   className="w-full mb-1 text-[11px] px-1 py-0.5 rounded bg-black/20 text-amber-100 text-center"
@@ -532,7 +602,11 @@ export default function YogaSchedule() {
 
                                 <input
                                   className="w-full mb-1 text-[12px] px-1 py-0.5 rounded bg-black/20 text-amber-100 text-center"
-                                  value={classItem?.name || ""}
+                                  value={
+                                    classItem === "OFF"
+                                      ? "OFF"
+                                      : classItem?.name || ""
+                                  }
                                   onChange={(e) =>
                                     handleClassChange(
                                       idx,
@@ -577,57 +651,64 @@ export default function YogaSchedule() {
 
                             ) : (
 
-                              <div className="flex-1 min-h-0 flex flex-col items-center justify-center bg-[#3b2b1e] rounded-lg p-2 shadow-md border border-[#f5d76e]/70 text-center overflow-hidden">
+                              <div className="flex-1 min-h-0 min-w-0 flex flex-col items-center justify-center bg-[#3b2b1e] rounded-lg px-1.5 py-1.5 shadow-md border border-[#f5d76e]/70 text-center">
 
-                                {/* Time */}
+                                {/* GIỜ HỌC */}
+
                                 <div
-                                  className="text-[12px] font-semibold mb-1 tracking-wide whitespace-nowrap overflow-hidden text-ellipsis leading-none shrink-0"
+                                  className="w-full text-[12px] font-semibold mb-1 whitespace-nowrap leading-none shrink-0"
                                   style={{
                                     ...goldTextStyle,
                                     fontVariantNumeric:
                                       "tabular-nums",
+                                    letterSpacing: "0",
                                   }}
                                 >
                                   {classItem.time}
                                 </div>
 
-                                {/* Class name */}
+                                {/* TÊN LỚP */}
+
                                 <div
-                                  className="w-full leading-snug tracking-wide text-center min-h-0 overflow-hidden"
+                                  className="w-full text-center shrink-0"
                                   style={{
                                     fontFamily:
                                       "'Montserrat','Inter',ui-sans-serif",
                                   }}
                                 >
+
                                   {renderClassName(
                                     classItem.name,
-                                    goldTextStyle
+                                    goldTextStyle,
+                                    isSecondRow
                                   )}
+
                                 </div>
 
-                                {/* Instructor */}
+                                {/* GIÁO VIÊN */}
+
                                 <div
-                                  className={`text-[11.5px] font-semibold mt-1 shrink-0 ${
-                                    classIdx === 1
-                                      ? "tracking-normal"
-                                      : "tracking-widest"
-                                  }`}
+                                  className="w-full text-[11.5px] font-semibold mt-1 shrink-0 text-center"
                                   style={{
                                     ...goldTextStyle,
                                     fontFamily:
                                       "'Montserrat','Inter',ui-sans-serif",
+                                    letterSpacing: "0.25px",
+                                    lineHeight: "1.25",
                                   }}
                                 >
                                   {classItem.instructor}
                                 </div>
 
                                 {classItem.isAdvanced && (
+
                                   <div
-                                    className="text-[11px] mt-1 shrink-0"
+                                    className="text-[10px] mt-0.5 shrink-0"
                                     style={goldTextStyle}
                                   >
                                     (ADV CLASS)
                                   </div>
+
                                 )}
 
                               </div>
@@ -635,20 +716,25 @@ export default function YogaSchedule() {
                             )}
 
                           </li>
+
                         );
                       }
                     )}
 
                   </ul>
+
                 </div>
+
               </div>
 
             ))}
 
           </div>
+
         </div>
 
-        {/* Footer */}
+        {/* FOOTER */}
+
         <div
           className="relative border-t border-gray-200"
           style={{
@@ -663,6 +749,8 @@ export default function YogaSchedule() {
           <div className="relative px-12 py-8">
 
             <div className="grid grid-cols-2 gap-8">
+
+              {/* CLASS RULES */}
 
               <div>
 
@@ -679,34 +767,46 @@ export default function YogaSchedule() {
                 <ul className="space-y-2 text-[13px] text-gray-700 leading-relaxed">
 
                   <li className="flex gap-2">
+
                     <span className="text-gray-400">
                       1.
                     </span>
+
                     <span>
                       Please maintain silence – no chit-chat during class.
                     </span>
+
                   </li>
 
                   <li className="flex gap-2">
+
                     <span className="text-gray-400">
                       2.
                     </span>
+
                     <span>
                       Mobile phone use is not allowed during class.
                     </span>
+
                   </li>
 
                   <li className="flex gap-2">
+
                     <span className="text-gray-400">
                       3.
                     </span>
+
                     <span>
                       Let's keep the space peaceful and focused.
                     </span>
+
                   </li>
 
                 </ul>
+
               </div>
+
+              {/* CONTACT INFO */}
 
               <div>
 
@@ -723,7 +823,9 @@ export default function YogaSchedule() {
                 <div className="space-y-2 text-[13px] text-gray-700 leading-relaxed">
 
                   <p>111 Dao Duy Tu, Dien Hong Ward</p>
+
                   <p>District 10, HCMC</p>
+
                   <p>0334644696 (Thuy)</p>
 
                   <p className="pt-2 text-gray-900 font-semibold">
@@ -731,13 +833,17 @@ export default function YogaSchedule() {
                   </p>
 
                 </div>
+
               </div>
 
             </div>
+
           </div>
+
         </div>
 
       </div>
+
     </div>
   );
 }
