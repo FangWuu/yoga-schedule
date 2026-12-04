@@ -12,11 +12,12 @@ const initialSchedule = [
     day: "MON",
     date: "10 AUG",
     classes: [
-      { time: "07:15 - 08:15", name: "INVERSION YOGA", instructor: "SHIV" },
+      { time: "07:15 - 08:15", name: "INVERSION YOGA", instructor: "RANA" },
       { time: "07:15 - 08:45", name: "ADVANCE CLASS (DROP IN 250K) (lầu 4)", instructor: "SINGH" },
       { time: "11:45 - 12:45", name: "HATHA YOGA (lầu 4)", instructor: "Cô Tư" },
       { time: "15:00 - 16:00", name: "BACK & TWIST", instructor: "SINGH" },
-      { time: "18:00 - 19:00", name: "BACK BENDING", instructor: "SHIV" },
+      { time: "18:00 - 19:00", name: "BACK BENDING", instructor: "SINGH" },
+      "OFF",
     ],
   },
   {
@@ -27,11 +28,12 @@ const initialSchedule = [
       {
         time: "09:00 - 11:00",
         name: "ASHTANGA (120 min) (DROP IN 300K)",
-        instructor: "ADITYA",
+        instructor: "Master Singh",
       },
       "OFF",
-      { time: "15:00 - 16:00", name: "SHOULDER OPENING", instructor: "SHIV" },
+      { time: "15:00 - 16:00", name: "ASHTANGA", instructor: "RANA" },
       { time: "18:00 - 19:00", name: "BLOCK YOGA", instructor: "SINGH" },
+      { time: "19:30 - 20:30", name: "HATHA YOGA (lầu 4)", instructor: "Cô Phương" },
     ],
   },
   {
@@ -42,46 +44,48 @@ const initialSchedule = [
       {
         time: "09:00 - 11:00",
         name: "ASHTANGA (120 min) (DROP IN 300K)",
-        instructor: "ADITYA",
+        instructor: "Master Singh",
       },
       { time: "11:45 - 12:45", name: "HATHA YOGA (lầu 4)", instructor: "Cô Tư" },
-      { time: "15:00 - 16:00", name: "HATHA YOGA", instructor: "SINGH" },
+      { time: "15:00 - 16:00", name: "HIP OPENING WITH WHEELS", instructor: "SINGH" },
       { time: "18:00 - 19:00", name: "BACK BENDING", instructor: "ZULKA" },
+      "OFF",
     ],
   },
   {
     day: "THU",
     date: "13 AUG",
     classes: [
-      { time: "07:15 - 08:15", name: "BACK BENDING", instructor: "SINGH" },
+      { time: "07:15 - 08:15", name: "BACK BENDING", instructor: "RANA" },
       {
         time: "09:00 - 11:00",
         name: "ASHTANGA (120 min) (DROP IN 300K)",
-        instructor: "ADITYA",
+        instructor: "Master Singh",
       },
       "OFF",
       {
         time: "15:00 - 16:00",
-        name: "HIP OPENING WITH BLOCK",
+        name: "BACK BENDING",
         instructor: "RANA",
       },
-      { time: "18:00 - 19:30", name: "ADVANCE CLASS (DROP IN 250K)", instructor: "SINGH" },
+      { time: "18:00 - 19:30", name: "ADVANCE CLASS (DROP IN 250K)", instructor: "Master Singh" },
+      { time: "19:30 - 20:30", name: "HATHA YOGA (lầu 4)", instructor: "Cô Phương" },
     ],
   },
   {
     day: "FRI",
     date: "14 AUG",
     classes: [
-      { time: "07:15 - 08:15", name: "BACK BENDING", instructor: "RANA" },
+      { time: "07:15 - 08:15", name: "BACK BENDING", instructor: "SINGH" },
       {
         time: "09:00 - 11:00",
         name: "ASHTANGA (120 min) (DROP IN 300K)",
-        instructor: "ADITYA",
+        instructor: "Master Singh",
       },
       { time: "11:45 - 12:45", name: "HATHA YOGA (lầu 4)", instructor: "Cô Tư" },
       {
         time: "15:00 - 16:00",
-        name: "SHOULDER OPENING & BACK BENDING",
+        name: "HATHA FLOW",
         instructor: "SINGH",
       },
       {
@@ -89,6 +93,7 @@ const initialSchedule = [
         name: "SHOULDER TWISTING",
         instructor: "SINGH",
       },
+      "OFF",
     ],
   },
   {
@@ -99,15 +104,16 @@ const initialSchedule = [
       {
         time: "09:00 - 11:00",
         name: "ASHTANGA (120 min) (DROP IN 500K)",
-        instructor: "ADITYA",
+        instructor: "Master Singh",
       },
       "OFF",
       {
         time: "15:00 - 16:00",
-        name: "ARM BALANCE & CORE POWER",
+        name: "VINYASA",
         instructor: "SINGH",
       },
       { time: "18:00 - 19:00", name: "STICK YOGA", instructor: "SINGH" },
+      { time: "19:30 - 20:30", name: "HATHA YOGA (lầu 4)", instructor: "Cô Phương" },
     ],
   },
   {
@@ -118,7 +124,7 @@ const initialSchedule = [
       {
         time: "09:00 - 11:00",
         name: "ASHTANGA (120 min) (DROP IN 500K)",
-        instructor: "ADITYA",
+        instructor: "Master Singh",
       },
       "OFF",
     ],
