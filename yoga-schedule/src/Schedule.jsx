@@ -537,14 +537,14 @@ export default function App() {
                 ))}
               </ul>
             </div>
-            <div className="rounded-xl border border-[#c9a463] bg-[#3b2b1e] px-5 py-4 text-[#fff8e8]">
-              <h3 className="text-[#f5d76e] text-[17px] font-extrabold tracking-wider mb-3 pb-2 border-b border-[#c9a463]/60 flex items-center gap-2" style={{ fontFamily: "'Montserrat','Inter',ui-sans-serif" }}>
+            <div className="rounded-xl border border-[#c9a463] bg-white/80 px-5 py-4 text-[#3b2b1e]">
+              <h3 className="text-[#3b2b1e] text-[17px] font-extrabold tracking-wider mb-3 pb-2 border-b border-[#c9a463] flex items-center gap-2" style={{ fontFamily: "'Montserrat','Inter',ui-sans-serif" }}>
                 <span>📍</span> CONTACT INFO
               </h3>
-              <div className="text-[13px] leading-relaxed font-medium">
+              <div className="text-[13px] leading-relaxed font-bold">
                 <p>111 Dao Duy Tu, Dien Hong Ward</p>
                 <p>District 10, HCMC</p>
-                <p className="mt-2 text-[17px] font-bold text-[#f5d76e]">0334644696 (Thuy)</p>
+                <p className="mt-2 text-[17px] font-bold text-[#3b2b1e]">0334644696 (Thuy)</p>
                 <p className="mt-1 text-[15px] font-bold tracking-wide">www.yogagoals.vn</p>
               </div>
             </div>
