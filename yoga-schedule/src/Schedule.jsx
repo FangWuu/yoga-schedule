@@ -13,7 +13,7 @@ const initialSchedule = [
     date: "10 AUG",
     classes: [
       { time: "07:15 - 08:15", name: "INVERSION YOGA", instructor: "RANA" },
-      { time: "07:15 - 08:45", name: "ADVANCE CLASS (DROP IN 250K) (lầu 4)", instructor: "SINGH" },
+      { time: "07:15 - 08:45", name: "ADVANCE (DROP IN 250K) (lầu 4)", instructor: "SINGH" },
       { time: "11:45 - 12:45", name: "HATHA YOGA (lầu 4)", instructor: "Cô Tư" },
       { time: "15:00 - 16:00", name: "BACK & TWIST", instructor: "SINGH" },
       { time: "18:00 - 19:00", name: "BACK BENDING", instructor: "SINGH" },
@@ -27,11 +27,11 @@ const initialSchedule = [
       { time: "07:15 - 08:15", name: "STICK YOGA", instructor: "SINGH" },
       {
         time: "09:00 - 11:00",
-        name: "ASHTANGA (120 min) (DROP IN 300K)",
-        instructor: "Master Singh",
+        name: "ASHTANGA (DROP IN 250K)",
+        instructor: "SINGH",
       },
       "OFF",
-      { time: "15:00 - 16:00", name: "ASHTANGA", instructor: "RANA" },
+      { time: "15:00 - 16:00", name: "ASHTANGA (DROP IN 250K)", instructor: "RANA" },
       { time: "18:00 - 19:00", name: "BLOCK YOGA", instructor: "SINGH" },
       { time: "19:30 - 20:30", name: "HATHA YOGA (lầu 4)", instructor: "Cô Phương" },
     ],
@@ -43,11 +43,11 @@ const initialSchedule = [
       { time: "07:15 - 08:15", name: "HIP OPENING", instructor: "SINGH" },
       {
         time: "09:00 - 11:00",
-        name: "ASHTANGA (120 min) (DROP IN 300K)",
-        instructor: "Master Singh",
+        name: "ASHTANGA (DROP IN 250K)",
+        instructor: "SINGH",
       },
       { time: "11:45 - 12:45", name: "HATHA YOGA (lầu 4)", instructor: "Cô Tư" },
-      { time: "15:00 - 16:00", name: "HIP OPENING WITH WHEELS", instructor: "SINGH" },
+      { time: "15:00 - 16:00", name: "HIP OPENING/ WHEELS", instructor: "SINGH" },
       { time: "18:00 - 19:00", name: "BACK BENDING", instructor: "ZULKA" },
       "OFF",
     ],
@@ -59,8 +59,8 @@ const initialSchedule = [
       { time: "07:15 - 08:15", name: "BACK BENDING", instructor: "RANA" },
       {
         time: "09:00 - 11:00",
-        name: "ASHTANGA (120 min) (DROP IN 300K)",
-        instructor: "Master Singh",
+        name: "ASHTANGA (DROP IN 250K)",
+        instructor: "SINGH",
       },
       "OFF",
       {
@@ -68,7 +68,7 @@ const initialSchedule = [
         name: "BACK BENDING",
         instructor: "RANA",
       },
-      { time: "18:00 - 19:30", name: "ADVANCE CLASS (DROP IN 250K)", instructor: "Master Singh" },
+      { time: "18:00 - 19:30", name: "ADVANCE (DROP IN 250K)", instructor: "SINGH" },
       { time: "19:30 - 20:30", name: "HATHA YOGA (lầu 4)", instructor: "Cô Phương" },
     ],
   },
@@ -79,8 +79,8 @@ const initialSchedule = [
       { time: "07:15 - 08:15", name: "BACK BENDING", instructor: "SINGH" },
       {
         time: "09:00 - 11:00",
-        name: "ASHTANGA (120 min) (DROP IN 300K)",
-        instructor: "Master Singh",
+        name: "ASHTANGA (DROP IN 250K)",
+        instructor: "SINGH",
       },
       { time: "11:45 - 12:45", name: "HATHA YOGA (lầu 4)", instructor: "Cô Tư" },
       {
@@ -103,8 +103,8 @@ const initialSchedule = [
       { time: "07:15 - 08:15", name: "BACK & TWIST", instructor: "SINGH" },
       {
         time: "09:00 - 11:00",
-        name: "ASHTANGA (120 min) (DROP IN 500K)",
-        instructor: "Master Singh",
+        name: "ADVANCE (DROP IN 250K) (lầu 4)",
+        instructor: "SINGH",
       },
       "OFF",
       {
@@ -123,8 +123,8 @@ const initialSchedule = [
       "OFF",
       {
         time: "09:00 - 11:00",
-        name: "ASHTANGA (120 min) (DROP IN 500K)",
-        instructor: "Master Singh",
+        name: "ADVANCE (DROP IN 250K) (lầu 4)",
+        instructor: "SINGH",
       },
       "OFF",
     ],
@@ -183,10 +183,12 @@ function renderClassName(name, goldTextStyle) {
         {match[1]}
       </span>
       <span
-        className="block text-[10px] font-semibold leading-snug tracking-wide mt-0.5 line-clamp-1"
+        className="block text-[10px] font-semibold leading-snug tracking-wide mt-0.5 break-words"
         style={goldTextStyle}
       >
-        {match[2]}
+        {match[2].trim().split(/\)\s*(?=\()/).map((part, i, parts) => (
+          <span key={i} className="block">{part + (i < parts.length - 1 ? ")" : "")}</span>
+        ))}
       </span>
     </>
   );
@@ -509,59 +511,41 @@ export default function App() {
         </div>
         {/* Footer */}
         <div
-          className="relative border-t border-gray-200"
+          className="relative border-t-2 border-[#c9a463]"
           style={{
             backgroundImage: `url(${footerBg})`,
             backgroundSize: "cover",
             backgroundPosition: "center",
           }}
         >
-          <div className="absolute inset-0 bg-white/80" />
-          <div className="relative px-12 py-8">
-            <div className="grid grid-cols-2 gap-8">
-              <div>
-                <h3
-                  className="text-gray-800 tracking-wider mb-3 flex items-center gap-2 text-base font-semibold"
-                  style={{
-                    fontFamily: "'Montserrat','Inter',ui-sans-serif",
-                  }}
-                >
-                  <span>📋</span> CLASS RULES
-                </h3>
-                <ul className="space-y-2 text-[13px] text-gray-700 leading-relaxed">
-                  <li className="flex gap-2">
-                    <span className="text-gray-400">1.</span>
-                    <span>
-                      Please maintain silence – no chit-chat during class.
-                    </span>
+          <div className="absolute inset-0 bg-[#fff8e8]/95" />
+          <div className="relative px-8 py-5 grid grid-cols-[1.2fr,1fr] gap-5">
+            <div className="rounded-xl border border-[#c9a463] bg-white/80 px-5 py-4">
+              <h3 className="text-[#3b2b1e] text-[17px] font-extrabold tracking-wider mb-3 pb-2 border-b border-[#c9a463] flex items-center gap-2" style={{ fontFamily: "'Montserrat','Inter',ui-sans-serif" }}>
+                <span>📋</span> CLASS RULES
+              </h3>
+              <ul className="space-y-2 text-[13px] font-medium text-[#3b2b1e] leading-snug list-none p-0 m-0">
+                {[
+                  "Please maintain silence – no chit-chat during class.",
+                  "Mobile phone use is not allowed during class.",
+                  "Let's keep the space peaceful and focused.",
+                ].map((rule, i) => (
+                  <li key={i} className="flex items-start gap-2">
+                    <span className="shrink-0 w-5 h-5 rounded-full bg-[#3b2b1e] text-[#f5d76e] grid place-items-center text-[11px] font-bold">{i + 1}</span>
+                    <span>{rule}</span>
                   </li>
-                  <li className="flex gap-2">
-                    <span className="text-gray-400">2.</span>
-                    <span>Mobile phone use is not allowed during class.</span>
-                  </li>
-                  <li className="flex gap-2">
-                    <span className="text-gray-400">3.</span>
-                    <span>Let's keep the space peaceful and focused.</span>
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <h3
-                  className="text-gray-800 tracking-wider mb-3 flex items-center gap-2 text-base font-semibold"
-                  style={{
-                    fontFamily: "'Montserrat','Inter',ui-sans-serif",
-                  }}
-                >
-                  <span>📍</span> CONTACT INFO
-                </h3>
-                <div className="space-y-2 text-[13px] text-gray-700 leading-relaxed">
-                  <p>111 Dao Duy Tu, Dien Hong Ward</p>
-                  <p>District 10, HCMC</p>
-                  <p>0334644696 (Thuy)</p>
-                  <p className="pt-2 text-gray-900 font-semibold">
-                    www.yogagoals.vn
-                  </p>
-                </div>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-xl border border-[#c9a463] bg-[#3b2b1e] px-5 py-4 text-[#fff8e8]">
+              <h3 className="text-[#f5d76e] text-[17px] font-extrabold tracking-wider mb-3 pb-2 border-b border-[#c9a463]/60 flex items-center gap-2" style={{ fontFamily: "'Montserrat','Inter',ui-sans-serif" }}>
+                <span>📍</span> CONTACT INFO
+              </h3>
+              <div className="text-[13px] leading-relaxed font-medium">
+                <p>111 Dao Duy Tu, Dien Hong Ward</p>
+                <p>District 10, HCMC</p>
+                <p className="mt-2 text-[17px] font-bold text-[#f5d76e]">0334644696 (Thuy)</p>
+                <p className="mt-1 text-[15px] font-bold tracking-wide">www.yogagoals.vn</p>
               </div>
             </div>
           </div>
